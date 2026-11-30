@@ -1,0 +1,1 @@
+import{j as a,d as r,a9 as t,T as i,q as n}from"./index-Cd6W-M1s.js";function c({tom:e="neutro",icone:s,children:o}){return a.jsxs("span",{className:`selo ${e}`,children:[s&&a.jsx(s,{size:14,"aria-hidden":"true"}),o]})}const l={NORMAL:n,BAIXO:i,SEM:t};function m({produto:e}){const s=r(e);return a.jsx(c,{tom:s.tom,icone:l[s.chave],children:s.rotulo})}export{m as S,c as a};
