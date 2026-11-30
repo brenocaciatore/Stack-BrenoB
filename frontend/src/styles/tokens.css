@@ -1,0 +1,119 @@
+/* =============================================================
+   SmartStock — Design tokens (mesmos do protótipo do Dia 6)
+   Tema claro em :root e tema escuro em [data-theme="escuro"].
+   ============================================================= */
+:root {
+  color-scheme: light;
+
+  /* Marca */
+  --primaria: #2563eb;
+  --primaria-hover: #1d4ed8;
+  --primaria-suave: #eaf1ff;
+  --primaria-texto: #ffffff;
+  --foco: #93b4f8;
+
+  /* Menu lateral */
+  --sidebar: #0f1b2d;
+  --sidebar-texto: #b6c2d4;
+  --sidebar-titulo: #8a99b0;
+  --sidebar-ativo: #1c2d47;
+  --sidebar-borda: #22324b;
+  --sidebar-card: #16263d;
+
+  /* Superfícies */
+  --fundo: #f4f6fa;
+  --superficie: #ffffff;
+  --superficie-2: #f8fafc;
+  --superficie-hover: #fafbfd;
+  --trilho: #eef1f5;
+  --borda: #e3e8ef;
+  --borda-forte: #cfd6e0;
+
+  /* Texto */
+  --texto: #172033;
+  --texto-2: #5b6678;
+  --texto-3: #626c7f;
+
+  /* Status (sempre com ícone + texto) */
+  --ok: #0f7b3f;        --ok-fundo: #e6f6ec;
+  --alerta: #9a5b00;    --alerta-fundo: #fff4dc;   --alerta-barra: #d98a00;
+  --critico: #c0262d;   --critico-fundo: #fdecec;
+  --info: #1d5fbf;      --info-fundo: #e8f0fd;
+  --neutro-fundo: #eef1f5;
+
+  /* Gráficos (paleta categórica validada, ordem fixa) */
+  --serie-1: #257de0;   /* Entradas */
+  --serie-2: #f47230;   /* Saídas   */
+  --grade-grafico: #edf0f4;
+
+  /* IA */
+  --ia-1: #2563eb;
+  --ia-2: #6d28d9;
+  --ia-suave: #f3efff;
+  --ia-texto: #5b21b6;
+
+  /* Sobreposições */
+  --veu: rgba(15, 27, 45, 0.45);
+  --tooltip: #0f1b2d;
+  --tooltip-texto: #ffffff;
+
+  /* Tipografia */
+  --fonte: "Inter", "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
+  --t-xs: 12px; --t-sm: 13px; --t-md: 14px; --t-lg: 16px; --t-xl: 20px; --t-2xl: 26px;
+
+  /* Espaçamento (base 4px) e forma */
+  --e1: 4px; --e2: 8px; --e3: 12px; --e4: 16px; --e5: 20px; --e6: 24px; --e8: 32px;
+  --raio: 10px; --raio-sm: 6px;
+  --sombra: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.08);
+  --sombra-lg: 0 12px 32px rgba(16, 24, 40, 0.18);
+  --largura-menu: 248px;
+}
+
+[data-theme="escuro"] {
+  color-scheme: dark;
+
+  --primaria: #3b82f6;
+  --primaria-hover: #60a5fa;
+  --primaria-suave: #172a4a;
+  --primaria-texto: #ffffff;
+  --foco: #3b6fd1;
+
+  --sidebar: #0b1422;
+  --sidebar-texto: #b6c2d4;
+  --sidebar-titulo: #8a99b0;
+  --sidebar-ativo: #17253b;
+  --sidebar-borda: #1c2a40;
+  --sidebar-card: #111d30;
+
+  --fundo: #0f1726;
+  --superficie: #152033;
+  --superficie-2: #1a263b;
+  --superficie-hover: #1a2840;
+  --trilho: #24324a;
+  --borda: #26344d;
+  --borda-forte: #34445f;
+
+  --texto: #e6ebf3;
+  --texto-2: #a7b3c6;
+  --texto-3: #95a2b6;
+
+  --ok: #4ad58a;        --ok-fundo: #10301f;
+  --alerta: #f5b544;    --alerta-fundo: #33260c;   --alerta-barra: #e0a030;
+  --critico: #ff7b7f;   --critico-fundo: #3a1517;
+  --info: #7fb0ff;      --info-fundo: #142846;
+  --neutro-fundo: #22304a;
+
+  --serie-1: #338ced;
+  --serie-2: #e76624;
+  --grade-grafico: #26344d;
+
+  --ia-suave: #241a40;
+  --ia-texto: #c4b5fd;
+
+  --veu: rgba(3, 8, 18, 0.65);
+  --tooltip: #e6ebf3;
+  --tooltip-texto: #0f1726;
+
+  --sombra: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --sombra-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
