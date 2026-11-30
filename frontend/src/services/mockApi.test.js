@@ -5,9 +5,9 @@ beforeEach(() => _reiniciarParaTestes());
 
 describe("API de demonstração (mesmas regras do banco)", () => {
   it("login só aceita usuário cadastrado com a senha correta", async () => {
-    const { usuario } = await mockApi.auth.login("eduardo.meireles@smartstock.com", SENHA_DEMO);
-    expect(usuario).toMatchObject({ nome: "Eduardo Meireles", perfil: "ADMIN" });
-    await expect(mockApi.auth.login("eduardo.meireles@smartstock.com", "errada")).rejects.toMatchObject({ status: 401 });
+    const { usuario } = await mockApi.auth.login("brenocaciatore@gmail.com", SENHA_DEMO);
+    expect(usuario).toMatchObject({ nome: "Breno Brustela", perfil: "ADMIN" });
+    await expect(mockApi.auth.login("brenocaciatore@gmail.com", "errada")).rejects.toMatchObject({ status: 401 });
   });
 
   it("RN02: saída maior que o saldo retorna 422 e não altera o estoque", async () => {

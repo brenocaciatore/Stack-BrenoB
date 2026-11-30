@@ -30,8 +30,8 @@ window.SMARTSTOCK_DADOS = {
  "usuarios": [
   {
    "id": 1,
-   "nome": "Eduardo Meireles",
-   "email": "eduardo.meireles@smartstock.com",
+   "nome": "Breno Brustela",
+   "email": "brenocaciatore@gmail.com",
    "perfil": "ADMIN"
   },
   {

@@ -39,7 +39,7 @@ describe("outras validações e formatação", () => {
     expect(validarCategoria("Impressoras", categoriasIniciais)).toBe("");
   });
   it("e-mail", () => {
-    expect(emailValido("eduardo.meireles@smartstock.com")).toBe(true);
+    expect(emailValido("brenocaciatore@gmail.com")).toBe(true);
     expect(emailValido("eduardo@")).toBe(false);
   });
   it("preço em formato brasileiro", () => {

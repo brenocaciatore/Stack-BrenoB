@@ -58,7 +58,7 @@ function AbaEmpresa() {
       <Cartao titulo="Dados da empresa" subtitulo="Aparecem no cabeçalho dos relatórios exportados" className="secao-config">
         <div className="cartao-corpo grade-form">
           <Campo id="c-razao" rotulo="Razão social" className="inteiro">
-            <Entrada id="c-razao" defaultValue="Distribuidora Exemplo Ltda." />
+            <Entrada id="c-razao" defaultValue="Brustela Distribuidora Ltda." />
           </Campo>
           <Campo id="c-cnpj" rotulo="CNPJ">
             <Entrada id="c-cnpj" defaultValue="12.345.678/0001-90" />
@@ -67,7 +67,7 @@ function AbaEmpresa() {
             <Entrada id="c-telefone" defaultValue="(11) 4000-1234" />
           </Campo>
           <Campo id="c-email" rotulo="E-mail de contato">
-            <Entrada id="c-email" defaultValue="contato@distribuidoraexemplo.com.br" />
+            <Entrada id="c-email" defaultValue="contato@brusteladistribuidora.com.br" />
           </Campo>
           <Campo id="c-cidade" rotulo="Cidade / UF">
             <Entrada id="c-cidade" defaultValue="São Paulo / SP" />

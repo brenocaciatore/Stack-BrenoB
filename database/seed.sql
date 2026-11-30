@@ -9,7 +9,7 @@
 BEGIN;
 
 INSERT INTO usuarios (nome, email, senha_hash, perfil) VALUES
-  ('Eduardo Meireles', 'eduardo.meireles@smartstock.com', crypt('SmartStock@2026', gen_salt('bf')), 'ADMIN'),
+  ('Breno Brustela', 'brenocaciatore@gmail.com', crypt('SmartStock@2026', gen_salt('bf')), 'ADMIN'),
   ('Carlos Lima', 'carlos.lima@smartstock.com', crypt('SmartStock@2026', gen_salt('bf')), 'GESTOR'),
   ('Beatriz Rocha', 'beatriz.rocha@smartstock.com', crypt('SmartStock@2026', gen_salt('bf')), 'OPERADOR');
 

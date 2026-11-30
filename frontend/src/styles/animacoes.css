@@ -90,7 +90,7 @@
 .kpi.destaque-critico .kpi-icone { animation: pulsoCritico 2.4s ease-in-out 1s 2; }
 @keyframes pulsoCritico { 50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--critico) 18%, transparent); } }
 .integracao { transition: transform var(--medio) var(--suave), box-shadow var(--medio), border-color var(--medio); }
-.integracao:hover { border-color: var(--primaria); }
+.integracao:hover { border-color: var(--destaque); }
 
 .aba-rel { transition: transform var(--medio) var(--suave), box-shadow var(--medio), border-color var(--medio); }
 .aba-rel:hover { transform: translateY(-3px); }
@@ -115,7 +115,7 @@
 .icone-tema { display: inline-grid; animation: girarTema 0.45s var(--mola); }
 @keyframes girarTema { from { transform: rotate(-120deg) scale(0.4); opacity: 0; } }
 .busca-global input { transition: border-color var(--rapido), box-shadow var(--medio), background-color var(--medio); }
-.busca-global input:focus { outline: none; border-color: var(--primaria); background: var(--superficie); box-shadow: 0 0 0 4px var(--primaria-suave); }
+.busca-global input:focus { outline: none; border-color: var(--destaque); background: var(--superficie); box-shadow: 0 0 0 4px var(--primaria-suave); }
 
 /* ---------- Campos ---------- */
 .entrada { transition: border-color var(--rapido), box-shadow var(--medio) var(--suave), background-color var(--medio); }
@@ -156,7 +156,7 @@
 .barra-cat:hover { background: var(--superficie-2); }
 .barra-cat .barra-cat-trilho div { transition: filter var(--rapido), height var(--medio) var(--suave); }
 .barra-cat:hover .barra-cat-trilho div { filter: brightness(1.15) saturate(1.1); }
-.barra-cat:hover .barra-cat-topo b { color: var(--primaria); }
+.barra-cat:hover .barra-cat-topo b { color: var(--destaque); }
 .barra-cat-topo b { transition: color var(--rapido); }
 .tooltip-grafico { animation: aparecer 0.15s var(--suave); }
 .tooltip-saldo { margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(255, 255, 255, 0.2); font-weight: 600; }
@@ -191,15 +191,15 @@
 
 /* ---------- Assistente de IA ---------- */
 .fab-ia { transition: transform var(--medio) var(--mola), box-shadow var(--medio); background-size: 160% 160%; animation: gradienteFab 6s ease-in-out infinite; }
-.fab-ia:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 14px 30px rgba(109, 40, 217, 0.4); }
+.fab-ia:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 14px 30px rgba(67, 56, 202, 0.4); }
 .fab-ia:active { transform: scale(0.96); }
 .fab-ia svg { transition: transform 0.5s var(--mola); }
 .fab-ia:hover svg { transform: rotate(18deg) scale(1.15); }
 .fab-ia::before {
   content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -2;
-  box-shadow: 0 0 0 0 rgba(109, 40, 217, 0.45); animation: ondaFab 2.6s ease-out 1.5s 3;
+  box-shadow: 0 0 0 0 rgba(67, 56, 202, 0.45); animation: ondaFab 2.6s ease-out 1.5s 3;
 }
-@keyframes ondaFab { 70%, 100% { box-shadow: 0 0 0 14px rgba(109, 40, 217, 0); } }
+@keyframes ondaFab { 70%, 100% { box-shadow: 0 0 0 14px rgba(67, 56, 202, 0); } }
 @keyframes gradienteFab { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
 .painel-ia { transform-origin: bottom right; animation: painelEntrar 0.35s var(--mola); }
 @keyframes painelEntrar { from { opacity: 0; transform: translateY(12px) scale(0.92); } }
@@ -208,7 +208,7 @@
 .msg.ia { transform-origin: bottom left; }
 @keyframes mensagemEntrar { from { opacity: 0; transform: translateY(8px) scale(0.96); } }
 .sugestoes button { transition: background-color var(--rapido), border-color var(--rapido), color var(--rapido), transform var(--rapido) var(--mola); }
-.sugestoes button:hover { background: var(--primaria-suave); border-color: var(--primaria); color: var(--primaria); transform: translateY(-1px); }
+.sugestoes button:hover { background: var(--primaria-suave); border-color: var(--destaque); color: var(--destaque); transform: translateY(-1px); }
 .digitando { display: inline-flex; gap: 4px; padding: 4px 2px; }
 .digitando i { width: 7px; height: 7px; border-radius: 50%; background: var(--texto-3); animation: pontinhos 1s ease-in-out infinite; }
 .digitando i:nth-child(2) { animation-delay: 0.15s; }

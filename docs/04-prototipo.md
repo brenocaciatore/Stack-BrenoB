@@ -49,16 +49,16 @@ O protótipo foi feito em **alta fidelidade** e é **navegável**: os botões, f
 
 | Elemento | Definição |
 |---|---|
-| **Cor primária** | Azul `#2563EB` (botões, links e item ativo do menu) · hover `#1D4ED8` |
-| **Menu lateral** | Azul-marinho `#0F1B2D` |
-| **Fundo / superfície** | `#F4F6FA` / `#FFFFFF` · bordas `#E3E8EF` |
-| **Texto** | Principal `#172033` · secundário `#5B6678` |
+| **Cor primária** | Verde-petróleo `#0F766E` (botões, links e item ativo do menu) · hover `#115E59` |
+| **Menu lateral** | Petróleo escuro `#0B2A2D` |
+| **Fundo / superfície** | `#F2F6F5` / `#FFFFFF` · bordas `#DDE7E4` |
+| **Texto** | Principal `#13221F` · secundário `#52625E` |
 | **Situação (sempre com ícone + texto)** | Normal: verde `#0F7B3F` · Estoque baixo: âmbar `#9A5B00` · Sem estoque: vermelho `#C0262D` |
-| **Gráficos** | Entradas: azul `#257DE0` · Saídas: laranja `#F47230` (par seguro para daltonismo) |
-| **IA (futuro)** | Gradiente azul → roxo `#2563EB → #6D28D9` e bordas tracejadas para o que chega no Dia 9 |
-| **Tipografia** | Inter (alternativas: Segoe UI e Roboto) · títulos 26 px · texto 14 px · legendas 12 px · números tabulares |
+| **Gráficos** | Entradas: verde-água `#00B894` · Saídas: laranja `#F47230` (par validado para daltonismo) |
+| **IA (futuro)** | Gradiente verde-petróleo → índigo `#0F766E → #4338CA` e bordas tracejadas para o que chega no Dia 9 |
+| **Tipografia** | Plus Jakarta Sans (alternativas: Inter, Segoe UI e Roboto) · títulos 26 px · texto 14 px · legendas 12 px · números tabulares |
 | **Espaçamento** | Grade de 4 px (4, 8, 12, 16, 20, 24 e 32) |
-| **Cantos e sombras** | Raio de 10 px nos cards e 8 px nos botões e campos · sombra suave |
+| **Cantos e sombras** | Raio de 14 px nos cards e 8 px nos botões e campos · sombra suave |
 | **Ícones** | Estilo linear com traço de 2 px (padrão Lucide) |
 | **Componentes** | Botão (primário, secundário, perigo e texto), campo, seleção, selo de situação, card de KPI, tabela, modal, toast, alternador entrada/saída, chave liga/desliga, painel de chat |
 

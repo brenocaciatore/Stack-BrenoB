@@ -34,8 +34,8 @@ export const categoriasIniciais = [
 export const usuariosIniciais = [
   {
     "id": 1,
-    "nome": "Eduardo Meireles",
-    "email": "eduardo.meireles@smartstock.com",
+    "nome": "Breno Brustela",
+    "email": "brenocaciatore@gmail.com",
     "perfil": "ADMIN"
   },
   {

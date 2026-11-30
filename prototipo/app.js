@@ -48,6 +48,7 @@
   /* ---------- Ícones (traço 2px, estilo linear) ---------- */
   const P = {
     dashboard: '<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>',
+    armazem: '<path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z"/><path d="M6 18h12"/><path d="M6 14h12"/><rect width="12" height="12" x="6" y="10"/>',
     caixa: '<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/>',
     setas: '<path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/>',
     relatorio: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 17v-3"/><path d="M12 17v-6"/><path d="M16 17v-2"/>',
@@ -198,7 +199,7 @@
       svg += barra(cx + gap / 2, s.saidas, "var(--serie-2)");
       svg += `<text class="eixo-texto" x="${cx}" y="${H - 8}" text-anchor="middle">${s.rotulo}</text>`;
     });
-    svg += `<line stroke="#cfd6e0" x1="${m.l}" x2="${W - m.r}" y1="${m.t + ih}" y2="${m.t + ih}"/></svg>`;
+    svg += `<line stroke="#c6d4d0" x1="${m.l}" x2="${W - m.r}" y1="${m.t + ih}" y2="${m.t + ih}"/></svg>`;
     alvo.innerHTML = svg + `<div class="tooltip"></div>`;
     const tip = $(".tooltip", alvo);
     $$(".alvo-hover", alvo).forEach(r => {
@@ -227,7 +228,7 @@
         <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px">
           <span>${esc(d.nome)}</span><b>${moeda(d.valor)}</b>
         </div>
-        <div style="height:10px;background:#eef1f5;border-radius:4px;overflow:hidden">
+        <div style="height:10px;background:#e9efed;border-radius:4px;overflow:hidden">
           <div style="height:100%;width:${(d.valor / max) * 100}%;background:var(--serie-1);border-radius:0 4px 4px 0"></div>
         </div>
       </div>`).join("")}</div><div class="tooltip"></div>`;
@@ -262,7 +263,7 @@
     return `
     <div class="app">
       <aside class="sidebar" aria-label="Menu principal">
-        <div class="logo"><div class="logo-marca">${ic("caixa")}</div><span>SmartStock<small>Gestão inteligente de estoque</small></span></div>
+        <div class="logo"><div class="logo-marca">${ic("armazem")}</div><span>SmartStock<small>Gestão inteligente de estoque</small></span></div>
         <nav class="menu">
           <div class="menu-titulo">Menu</div>
           ${MENU.map(i => `<a href="#${i.rota}" class="${rota === i.rota ? "ativo" : ""}" ${rota === i.rota ? 'aria-current="page"' : ""} title="${i.rotulo}">${ic(i.icone)}<span>${i.rotulo}</span>${i.rota === "dashboard" && alertas ? `<b class="contador" aria-label="${alertas} alertas">${alertas}</b>` : ""}</a>`).join("")}
@@ -358,13 +359,13 @@
     $("#raiz").innerHTML = `
     <div class="tela-login">
       <section class="login-marca">
-        <div class="logo"><div class="logo-marca">${ic("caixa")}</div><span>SmartStock</span></div>
-        <h2>Seu estoque sob controle, com a ajuda da inteligência artificial.</h2>
-        <p>Cadastre produtos, registre entradas e saídas e receba alertas de reposição antes que falte mercadoria.</p>
+        <div class="logo"><div class="logo-marca">${ic("armazem")}</div><span>SmartStock</span></div>
+        <h2>Controle total do seu estoque, do cadastro ao relatório.</h2>
+        <p>Registre entradas e saídas em segundos, acompanhe os indicadores e receba alertas antes que um produto acabe.</p>
         <div class="login-beneficios">
-          <div>${ic("grafico")} Dashboard com indicadores em tempo real</div>
-          <div>${ic("sino")} Alertas automáticos de estoque mínimo</div>
-          <div>${ic("ia")} Assistente de IA para consultas e automações</div>
+          <div>${ic("grafico")} Indicadores e gráficos sempre atualizados</div>
+          <div>${ic("sino")} Aviso automático quando um produto chega ao mínimo</div>
+          <div>${ic("ia")} Assistente de IA para tirar dúvidas sobre o estoque</div>
         </div>
         <footer>© 2026 SmartStock · Projeto Integrador — Programa de Estágio de Férias</footer>
       </section>
@@ -373,7 +374,7 @@
           <div><h1>Entrar na plataforma</h1><p style="color:var(--texto-2);margin:0 0 8px">Informe suas credenciais para acessar o SmartStock.</p></div>
           ${erro ? `<div class="aviso critico" role="alert">${ic("alerta")}<div><b>E-mail ou senha inválidos.</b><br>Confira os dados e tente novamente. Após 5 tentativas o acesso é bloqueado por 15 minutos.</div></div>` : ""}
           <div class="campo"><label for="email">E-mail</label>
-            <div class="com-icone">${ic("email")}<input class="entrada" id="email" type="email" placeholder="seu.nome@empresa.com" value="${erro ? "eduardo.meireles@smartstock.com" : ""}" autocomplete="username" required></div>
+            <div class="com-icone">${ic("email")}<input class="entrada" id="email" type="email" placeholder="seu.nome@empresa.com" value="${erro ? "brenocaciatore@gmail.com" : ""}" autocomplete="username" required></div>
           </div>
           <div class="campo"><label for="senha">Senha</label>
             <div class="com-icone">${ic("cadeado")}<input class="entrada ${erro ? "invalida" : ""}" id="senha" type="password" placeholder="Digite sua senha" value="${erro ? "12345678" : ""}" autocomplete="current-password" required>
@@ -763,7 +764,7 @@
       const dados = valorPorCategoria(), total = dados.reduce((s, d) => s + d.valor, 0);
       area.innerHTML = cab() + resumo([["Categorias", dados.length], ["Valor total", moeda(total)], ["Maior categoria", dados[0].nome], ["Participação da maior", (dados[0].valor / total * 100).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + "%"]]) + `
         <div class="tabela-wrap"><table class="tabela"><thead><tr><th>Categoria</th><th class="num">Produtos</th><th class="num">Itens</th><th class="num">Valor em estoque</th><th class="num">% do total</th><th style="width:30%">Participação</th></tr></thead><tbody>
-        ${dados.map(d => `<tr><td class="produto-nome">${esc(d.nome)}</td><td class="num">${d.produtos}</td><td class="num">${numero(d.itens)}</td><td class="num"><b>${moeda(d.valor)}</b></td><td class="num">${(d.valor / total * 100).toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%</td><td><div style="height:10px;background:#eef1f5;border-radius:4px"><div style="height:100%;width:${d.valor / dados[0].valor * 100}%;background:var(--serie-1);border-radius:0 4px 4px 0"></div></div></td></tr>`).join("")}
+        ${dados.map(d => `<tr><td class="produto-nome">${esc(d.nome)}</td><td class="num">${d.produtos}</td><td class="num">${numero(d.itens)}</td><td class="num"><b>${moeda(d.valor)}</b></td><td class="num">${(d.valor / total * 100).toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%</td><td><div style="height:10px;background:#e9efed;border-radius:4px"><div style="height:100%;width:${d.valor / dados[0].valor * 100}%;background:var(--serie-1);border-radius:0 4px 4px 0"></div></div></td></tr>`).join("")}
         </tbody><tfoot><tr><td>Total</td><td class="num">${k.totalProdutos}</td><td class="num">${numero(k.totalItens)}</td><td class="num">${moeda(total)}</td><td class="num">100,0%</td><td></td></tr></tfoot></table></div>`;
     }
     $("#r-cat")?.addEventListener("change", e => desenharRel({ cat: e.target.value }));
@@ -800,10 +801,10 @@
       area.innerHTML = `
         <div class="cartao secao-config"><div class="cartao-cab"><div><h2>Dados da empresa</h2><p>Aparecem no cabeçalho dos relatórios exportados</p></div></div>
           <div class="cartao-corpo grade-form">
-            <div class="campo inteiro"><label for="c-razao">Razão social</label><input class="entrada" id="c-razao" value="Distribuidora Exemplo Ltda."></div>
+            <div class="campo inteiro"><label for="c-razao">Razão social</label><input class="entrada" id="c-razao" value="Brustela Distribuidora Ltda."></div>
             <div class="campo"><label for="c-cnpj">CNPJ</label><input class="entrada" id="c-cnpj" value="12.345.678/0001-90"></div>
             <div class="campo"><label for="c-tel">Telefone</label><input class="entrada" id="c-tel" value="(11) 4000-1234"></div>
-            <div class="campo"><label for="c-email">E-mail de contato</label><input class="entrada" id="c-email" value="contato@distribuidoraexemplo.com.br"></div>
+            <div class="campo"><label for="c-email">E-mail de contato</label><input class="entrada" id="c-email" value="contato@brusteladistribuidora.com.br"></div>
             <div class="campo"><label for="c-cidade">Cidade / UF</label><input class="entrada" id="c-cidade" value="São Paulo / SP"></div>
           </div></div>
         <div class="cartao secao-config"><div class="cartao-cab"><div><h2>Preferências regionais</h2><p>Formato de números, moeda e datas</p></div></div>
@@ -852,7 +853,7 @@
           </div></div>
         <div class="cartao secao-config"><div class="cartao-cab"><div><h2>Destinatários dos alertas</h2></div></div>
           <div class="cartao-corpo grade-form">
-            <div class="campo inteiro"><label for="c-dest">E-mails (separados por vírgula)</label><input class="entrada" id="c-dest" value="carlos.lima@smartstock.com, compras@distribuidoraexemplo.com.br"></div>
+            <div class="campo inteiro"><label for="c-dest">E-mails (separados por vírgula)</label><input class="entrada" id="c-dest" value="carlos.lima@smartstock.com, compras@brusteladistribuidora.com.br"></div>
           </div></div>${salvar}`;
     } else if (estado.configAba === "usuarios") {
       const perms = [["Visualizar dashboard e alertas", 1, 1, 1], ["Consultar produtos", 1, 1, 1], ["Cadastrar, editar e excluir produtos e categorias", 1, 1, 0], ["Registrar movimentações", 1, 1, 1], ["Gerar e exportar relatórios", 1, 1, 0], ["Gerenciar usuários e configurações", 1, 0, 0], ["Usar o assistente de IA (Dia 9)", 1, 1, 1]];
@@ -870,7 +871,7 @@
       area.innerHTML = `
         <div class="cartao secao-config"><div class="cartao-cab"><div><h2>Integrações</h2><p>Conexões previstas para o Dia 9 do projeto</p></div><span class="selo alerta">${ic("calendario")}Dia 9</span></div>
           <div class="cartao-corpo">
-            <div class="integracao"><div class="logo-int" style="background:#ede9fe;color:#6d28d9">${ic("ia")}</div><div class="txt"><b>Agente de IA</b><span>Responde perguntas sobre o estoque e sugere compras, consultando a API do SmartStock.</span></div><span class="selo neutro">Não configurado</span><button class="btn btn-secundario">Configurar</button></div>
+            <div class="integracao"><div class="logo-int" style="background:#ede9fe;color:#4338ca">${ic("ia")}</div><div class="txt"><b>Agente de IA</b><span>Responde perguntas sobre o estoque e sugere compras, consultando a API do SmartStock.</span></div><span class="selo neutro">Não configurado</span><button class="btn btn-secundario">Configurar</button></div>
             <div class="integracao"><div class="logo-int" style="background:#ffe8e1;color:#c2410c">n8n</div><div class="txt"><b>N8N — Automação de fluxos</b><span>Recebe eventos (webhooks) de alerta e envia e-mail/WhatsApp; agenda relatórios diários.</span></div><span class="selo neutro">Não configurado</span><button class="btn btn-secundario">Configurar</button></div>
           </div></div>
         <div class="cartao secao-config"><div class="cartao-cab"><div><h2>Webhook de eventos</h2><p>O SmartStock envia um POST para esta URL quando um evento acontece</p></div></div>

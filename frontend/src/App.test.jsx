@@ -44,7 +44,7 @@ describe("fluxo da aplicação", () => {
 
   it("recusa senha errada", async () => {
     renderizar();
-    await userEvent.type(screen.getByLabelText("E-mail"), "eduardo.meireles@smartstock.com");
+    await userEvent.type(screen.getByLabelText("E-mail"), "brenocaciatore@gmail.com");
     await userEvent.type(screen.getByLabelText("Senha"), "errada");
     await userEvent.click(screen.getByRole("button", { name: /Entrar/ }));
     expect(await screen.findByText("E-mail ou senha inválidos.")).toBeInTheDocument();

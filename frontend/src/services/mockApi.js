@@ -5,7 +5,7 @@ import { categoriasIniciais, movimentacoesIniciais, produtosIniciais, usuariosIn
 import { ApiError } from "./erros";
 import { dataHoraISO } from "../utils/formatadores";
 
-const CHAVE = "smartstock:demo:v1";
+const CHAVE = "smartstock:demo:breno-v1";
 export const SENHA_DEMO = "SmartStock@2026";
 
 const copia = (v) => JSON.parse(JSON.stringify(v));

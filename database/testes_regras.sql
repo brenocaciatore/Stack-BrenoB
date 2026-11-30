@@ -83,9 +83,9 @@ DELETE FROM produtos WHERE sku = 'TST-001';
 CALL pg_temp.confere($$SELECT NOT EXISTS (SELECT 1 FROM produtos WHERE sku = 'TST-001')$$, 'T23 produto sem movimentações é apagado');
 
 -- Login: senha confere com o hash bcrypt
-CALL pg_temp.confere($$SELECT (SELECT senha_hash = crypt('SmartStock@2026', senha_hash) FROM usuarios WHERE email = 'eduardo.meireles@smartstock.com')$$,
+CALL pg_temp.confere($$SELECT (SELECT senha_hash = crypt('SmartStock@2026', senha_hash) FROM usuarios WHERE email = 'brenocaciatore@gmail.com')$$,
                        'T24 senha confere com o hash bcrypt');
-CALL pg_temp.confere($$SELECT (SELECT senha_hash <> crypt('senha-errada', senha_hash) FROM usuarios WHERE email = 'eduardo.meireles@smartstock.com')$$,
+CALL pg_temp.confere($$SELECT (SELECT senha_hash <> crypt('senha-errada', senha_hash) FROM usuarios WHERE email = 'brenocaciatore@gmail.com')$$,
                        'T25 senha errada não confere');
 
 SELECT teste, status FROM resultado ORDER BY teste;

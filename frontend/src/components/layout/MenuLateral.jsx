@@ -1,5 +1,5 @@
 import { NavLink } from "react-router-dom";
-import { ArrowLeftRight, Box, FileBarChart, LayoutDashboard, LogOut, Settings, Sparkles } from "lucide-react";
+import { ArrowLeftRight, Box, FileBarChart, LayoutDashboard, LogOut, Settings, Sparkles, Warehouse } from "lucide-react";
 import { useAuth } from "../../hooks/useAuth";
 import { pode } from "../../utils/permissoes";
 
@@ -15,7 +15,7 @@ export function Logo({ subtitulo = true }) {
   return (
     <div className="logo">
       <div className="logo-marca">
-        <Box size={20} aria-hidden="true" />
+        <Warehouse size={20} aria-hidden="true" />
       </div>
       <span className="logo-texto">
         SmartStock

@@ -19,7 +19,7 @@ npm run build:pages  # gera a versão publicada no GitHub Pages em ../app/
 
 | Perfil | E-mail | O que vê |
 |---|---|---|
-| Administrador | `eduardo.meireles@smartstock.com` | Todas as telas e todas as abas de Configurações |
+| Administrador | `brenocaciatore@gmail.com` | Todas as telas e todas as abas de Configurações |
 | Gestor de estoque | `carlos.lima@smartstock.com` | Tudo, exceto usuários e configurações gerais (em Configurações vê Categorias e Aparência) |
 | Operador | `beatriz.rocha@smartstock.com` | Dashboard, consulta de produtos e movimentações |
 

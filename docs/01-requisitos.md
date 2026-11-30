@@ -43,7 +43,7 @@ Muitas pequenas e médias empresas ainda controlam o estoque em planilhas, cader
 
 | Persona | Perfil no sistema | Quem é | O que precisa |
 |---|---|---|---|
-| **Eduardo Meireles**, 38 anos | Administrador | Integra a sociedade da empresa | Visão geral do negócio (valor em estoque, tendências) e controle de quem acessa o sistema |
+| **Breno Brustela** | Administrador | Integra a sociedade da empresa | Visão geral do negócio (valor em estoque, tendências) e controle de quem acessa o sistema |
 | **Carlos Lima**, 31 anos | Gestor de estoque | Responsável por compras | Saber o que está acabando, quanto comprar e gerar relatórios |
 | **Beatriz Rocha**, 22 anos | Operador | Estoquista ou vendedora | Registrar entradas e saídas rápido, pelo computador ou pelo celular, sem errar |
 

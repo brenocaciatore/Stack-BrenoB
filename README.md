@@ -8,7 +8,7 @@ O **SmartStock** é uma plataforma web que ajuda empresas a controlar o estoque:
 ![Dashboard do SmartStock em React](frontend/capturas/02-dashboard.png)
 
 **Abrir o sistema online:** [brenocaciatore.github.io/Stack-BrenoB/app/](https://brenocaciatore.github.io/Stack-BrenoB/app/) (o GitHub Pages precisa estar ativado; veja [Publicação](#publicação-no-github-pages)).
-Entre com uma das contas de demonstração (botões na tela de login) ou com `eduardo.meireles@smartstock.com` e a senha `SmartStock@2026`.
+Entre com uma das contas de demonstração (botões na tela de login) ou com `brenocaciatore@gmail.com` e a senha `SmartStock@2026`.
 
 ---
 
@@ -145,7 +145,7 @@ psql -d smartstock -f database/seed.sql
 psql -d smartstock -f database/testes_regras.sql   # 25 testes; não altera os dados
 ```
 
-Usuários de teste (senha `SmartStock@2026`): `eduardo.meireles@smartstock.com` (Administrador), `carlos.lima@smartstock.com` (Gestor) e `beatriz.rocha@smartstock.com` (Operador).
+Usuários de teste (senha `SmartStock@2026`): `brenocaciatore@gmail.com` (Administrador), `carlos.lima@smartstock.com` (Gestor) e `beatriz.rocha@smartstock.com` (Operador).
 
 ## Publicação no GitHub Pages
 

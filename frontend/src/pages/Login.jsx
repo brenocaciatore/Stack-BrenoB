@@ -55,17 +55,17 @@ export default function Login() {
     <div className="tela-login">
       <section className="login-marca">
         <Logo subtitulo={false} />
-        <h2>Seu estoque sob controle, com a ajuda da inteligência artificial.</h2>
-        <p>Cadastre produtos, registre entradas e saídas e receba alertas de reposição antes que falte mercadoria.</p>
+        <h2>Controle total do seu estoque, do cadastro ao relatório.</h2>
+        <p>Registre entradas e saídas em segundos, acompanhe os indicadores e receba alertas antes que um produto acabe.</p>
         <div className="login-beneficios">
           <div>
-            <BarChart3 size={20} aria-hidden="true" /> Dashboard com indicadores em tempo real
+            <BarChart3 size={20} aria-hidden="true" /> Indicadores e gráficos sempre atualizados
           </div>
           <div>
-            <Bell size={20} aria-hidden="true" /> Alertas automáticos de estoque mínimo
+            <Bell size={20} aria-hidden="true" /> Aviso automático quando um produto chega ao mínimo
           </div>
           <div>
-            <Sparkles size={20} aria-hidden="true" /> Assistente de IA para consultas e automações
+            <Sparkles size={20} aria-hidden="true" /> Assistente de IA para tirar dúvidas sobre o estoque
           </div>
         </div>
         <footer>© 2026 SmartStock · Projeto Integrador — Programa de Estágio de Férias</footer>
