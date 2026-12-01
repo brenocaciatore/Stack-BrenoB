@@ -65,7 +65,9 @@ Content-Type: application/json
 { "erro": "ESTOQUE_INSUFICIENTE", "mensagem": "Estoque insuficiente. Saldo disponível: 4 un." }
 ```
 
-## 3.4 Endpoints da API (planejamento para o Dia 8)
+## 3.4 Endpoints da API (planejados no Dia 6, implementados no Dia 8)
+
+> **Dia 8:** a API foi implementada em [`backend/`](../backend/) e a lista completa e atualizada das rotas está no Swagger (`http://localhost:3000/api-docs`) e no [`backend/README.md`](../backend/README.md). Ficaram para o Dia 9: `POST /api/ia/chat`, `GET/PUT /api/configuracoes` e a exportação dos relatórios em PDF/Excel pela API (hoje o front-end já exporta CSV e PDF no navegador). Foram acrescentadas `GET /api/dashboard` (tudo do Dashboard em uma chamada) e as rotas `/api/dashboard/estoque-baixo` e `/api/dashboard/ultimas-movimentacoes`.
 
 | Método | Rota | Descrição | Perfis |
 |---|---|---|---|
@@ -153,7 +155,7 @@ O diagrama marca com **linhas tracejadas roxas** os pontos de integração. São
 - **Chave de API** separada para o N8N e o agente de IA.
 - Variáveis sensíveis (senha do banco, segredo do JWT) em arquivo `.env`, **fora do GitHub**.
 
-## 3.7 Estrutura de pastas (front-end feito no Dia 7; back-end planejado para o Dia 8)
+## 3.7 Estrutura de pastas (front-end feito no Dia 7; back-end feito no Dia 8)
 
 ```
 smartstock/
@@ -168,9 +170,12 @@ smartstock/
 │   │   ├── app.js           # Express + middlewares
 │   │   ├── config/db.js     # conexão PostgreSQL (pg)
 │   │   ├── middlewares/     # autenticacao.js, permissao.js, erros.js
-│   │   ├── rotas/           # auth, produtos, categorias, movimentacoes, dashboard, relatorios, alertas, usuarios, ia
-│   │   ├── controllers/
-│   │   └── services/        # regras de negócio
+│   │   ├── rotas/index.js   # todas as rotas e a permissão de cada uma
+│   │   ├── controllers/     # auth, produtos, categorias, movimentacoes, dashboard, relatorios, alertas, usuarios
+│   │   ├── services/        # regras de negócio e SQL
+│   │   ├── validacoes/      # validação dos dados de entrada
+│   │   └── docs/openapi.js  # documentação Swagger
+│   ├── tests/               # testes automatizados da API
 │   ├── .env.example
 │   └── package.json
 ├── database/                # Dia 6 (este repositório)

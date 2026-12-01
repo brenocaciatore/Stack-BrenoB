@@ -1,6 +1,7 @@
-// Cliente da API REST real (Dia 8). Usa os endpoints planejados em docs/03-arquitetura.md.
+// Cliente da API REST real (Dia 8): backend/ (Node.js + Express + PostgreSQL).
+// Documentação de todas as rotas: http://localhost:3000/api-docs (Swagger).
 import { ApiError } from "./erros";
-import { lerToken } from "./sessao";
+import { lerToken, limparSessao } from "./sessao";
 
 const BASE = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
 
@@ -21,7 +22,14 @@ async function requisicao(caminho, { method = "GET", body } = {}) {
   }
   if (resposta.status === 204) return null;
   const json = await resposta.json().catch(() => ({}));
-  if (!resposta.ok) throw new ApiError(resposta.status, json.erro || "ERRO", json.mensagem || "Erro inesperado na API.");
+  if (!resposta.ok) {
+    // Token expirado (8 h) ou usuário desativado: encerra a sessão e volta para o login.
+    if (resposta.status === 401 && token && caminho !== "/auth/login") {
+      limparSessao();
+      window.location.reload();
+    }
+    throw new ApiError(resposta.status, json.erro || "ERRO", json.mensagem || "Erro inesperado na API.");
+  }
   return json;
 }
 
@@ -45,6 +53,9 @@ export const httpApi = {
   },
   usuarios: {
     listar: () => requisicao("/usuarios"),
+  },
+  dashboard: {
+    resumo: () => requisicao("/dashboard"),
   },
   async restaurar() {
     throw new ApiError(400, "INDISPONIVEL", "Restaurar dados de exemplo só existe no modo demonstração.");

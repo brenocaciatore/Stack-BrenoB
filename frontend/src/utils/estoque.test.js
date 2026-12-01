@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { indicadores, produtosParaRepor, resumoMovimentacoes, serieMensal, situacao, sugestaoCompra, valorPorCategoria } from "./estoque";
+import { indicadores, produtosParaRepor, resumoMovimentacoes, serieMensal, situacao, sugestaoCompra, valorPorCategoria, rotularSerie } from "./estoque";
 import { categoriasIniciais, DATA_REFERENCIA, movimentacoesIniciais, produtosIniciais } from "../data/seed";
 
 const ref = new Date(DATA_REFERENCIA);
@@ -50,5 +50,11 @@ describe("regras de estoque", () => {
   it("resumo das movimentações de novembro", () => {
     const r = resumoMovimentacoes(movimentacoesIniciais, "2026-11-01", "2026-11-26");
     expect(r).toMatchObject({ total: 42, entradas: 176, saidas: 236, saldo: -60 });
+  });
+});
+
+describe("rotularSerie (dados da API → gráfico)", () => {
+  it("converte 'aaaa-mm' em rótulos de mês", () => {
+    expect(rotularSerie([{ mes: "2026-11", entradas: 176, saidas: 236, saldo: -60 }])).toEqual([{ mes: "nov", mesAno: "nov/2026", entradas: 176, saidas: 236 }]);
   });
 });

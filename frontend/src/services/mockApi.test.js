@@ -50,3 +50,14 @@ describe("API de demonstração (mesmas regras do banco)", () => {
     expect(editado.preco).toBe(199.9);
   });
 });
+
+describe("Dashboard da demonstração (mesmo formato de GET /api/dashboard)", () => {
+  it("resumo com indicadores, série mensal 'aaaa-mm', estoque baixo e últimas movimentações", async () => {
+    const r = await mockApi.dashboard.resumo();
+    expect(r.indicadores).toMatchObject({ totalProdutos: 12, totalItens: 318, paraRepor: 4, movimentacoesMes: 42 });
+    expect(r.movimentacoesMensais.at(-1)).toEqual({ mes: "2026-11", entradas: 176, saidas: 236, saldo: -60 });
+    expect(r.estoqueBaixo.map((p) => p.sku)).toEqual(["CAB-002", "PER-002", "ARM-001", "MON-002"]);
+    expect(r.estoqueBaixo.find((p) => p.sku === "ARM-001").sugestaoCompra).toBe(16);
+    expect(r.ultimasMovimentacoes).toHaveLength(6);
+  });
+});

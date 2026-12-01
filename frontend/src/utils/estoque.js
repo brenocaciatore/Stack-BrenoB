@@ -65,6 +65,14 @@ export function serieMensal(movimentacoes, referencia, meses = 6) {
   return serie;
 }
 
+/** Série no formato da API ({ mes: "2026-11", entradas, saidas }) → rótulos do gráfico ("nov", "nov/2026"). */
+export const rotularSerie = (serie) =>
+  serie.map(({ mes, entradas, saidas }) => {
+    const [ano, numeroMes] = mes.split("-").map(Number);
+    const rotulo = MESES[numeroMes - 1];
+    return { mes: rotulo, mesAno: `${rotulo}/${ano}`, entradas, saidas };
+  });
+
 /** Valor em estoque por categoria, do maior para o menor. */
 export function valorPorCategoria(produtos, categorias) {
   const lista = ativos(produtos);

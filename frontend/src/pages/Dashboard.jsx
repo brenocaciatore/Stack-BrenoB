@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { AlertTriangle, ArrowLeftRight, ArrowRight, Box, CheckCircle2, DollarSign, FileBarChart, Layers } from "lucide-react";
 import { CabecalhoPagina, Cartao, CartaoKpi, Selo } from "../components/ui";
@@ -8,8 +8,8 @@ import { ListaAlertas } from "../components/ListaAlertas";
 import { TabelaMovimentacoes } from "../components/TabelaMovimentacoes";
 import { useEstoque } from "../hooks/useEstoque";
 import { useAuth } from "../hooks/useAuth";
-import { agora } from "../services/api";
-import { indicadores, ordenarRecentes, produtosParaRepor, serieMensal, valorPorCategoria } from "../utils/estoque";
+import { agora, api } from "../services/api";
+import { indicadores, ordenarRecentes, produtosParaRepor, rotularSerie, serieMensal, valorPorCategoria } from "../utils/estoque";
 import { dataBR, moeda, numero } from "../utils/formatadores";
 import { pode } from "../utils/permissoes";
 
@@ -17,9 +17,26 @@ export default function Dashboard() {
   const { produtos, categorias, movimentacoes, usuarios } = useEstoque();
   const { usuario } = useAuth();
   const referencia = agora();
-  const k = indicadores(produtos, movimentacoes, referencia);
-  const alertas = produtosParaRepor(produtos);
-  const recentes = ordenarRecentes(movimentacoes).slice(0, 6);
+
+  // Dia 8: os indicadores vêm da API (GET /api/dashboard). Recarrega sempre que os dados mudam.
+  const [resumo, setResumo] = useState(null);
+  useEffect(() => {
+    let ativo = true;
+    api.dashboard
+      .resumo()
+      .then((r) => ativo && setResumo(r))
+      .catch(() => ativo && setResumo(null));
+    return () => {
+      ativo = false;
+    };
+  }, [produtos, movimentacoes]);
+
+  // Enquanto a API responde (ou se ela falhar), calcula com os dados já carregados.
+  const k = resumo?.indicadores ?? indicadores(produtos, movimentacoes, referencia);
+  const serie = resumo ? rotularSerie(resumo.movimentacoesMensais) : serieMensal(movimentacoes, referencia, 6);
+  const porCategoria = resumo?.valorPorCategoria ?? valorPorCategoria(produtos, categorias);
+  const alertas = resumo?.estoqueBaixo ?? produtosParaRepor(produtos);
+  const recentes = resumo?.ultimasMovimentacoes ?? ordenarRecentes(movimentacoes).slice(0, 6);
   const [ocultas, setOcultas] = useState({});
   const alternarSerie = (chave) => setOcultas((o) => ({ ...o, [chave]: !o[chave] }));
 
@@ -68,10 +85,10 @@ export default function Dashboard() {
 
       <section className="grade-2">
         <Cartao titulo="Entradas x Saídas" subtitulo="Unidades movimentadas nos últimos 6 meses (junho inclui a carga inicial do estoque)" acoes={<LegendaMovimentacoes ocultas={ocultas} aoAlternar={alternarSerie} />} corpo>
-          <GraficoMovimentacoes dados={serieMensal(movimentacoes, referencia, 6)} ocultas={ocultas} />
+          <GraficoMovimentacoes dados={serie} ocultas={ocultas} />
         </Cartao>
         <Cartao titulo="Valor por categoria" subtitulo="Valor total em estoque (R$)" corpo>
-          <GraficoCategorias dados={valorPorCategoria(produtos, categorias)} />
+          <GraficoCategorias dados={porCategoria} />
         </Cartao>
       </section>
 

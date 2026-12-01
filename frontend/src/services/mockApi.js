@@ -4,6 +4,7 @@
 import { categoriasIniciais, movimentacoesIniciais, produtosIniciais, usuariosIniciais, DATA_REFERENCIA } from "../data/seed";
 import { ApiError } from "./erros";
 import { dataHoraISO } from "../utils/formatadores";
+import { indicadores, ordenarRecentes, produtosParaRepor, sugestaoCompra, valorPorCategoria } from "../utils/estoque";
 
 const CHAVE = "smartstock:demo:breno-v1";
 export const SENHA_DEMO = "SmartStock@2026";
@@ -155,6 +156,30 @@ export const mockApi = {
     async listar() {
       await espera();
       return copia(db.usuarios);
+    },
+  },
+
+  /** Mesmo formato de GET /api/dashboard do back-end. */
+  dashboard: {
+    async resumo() {
+      await espera();
+      const referencia = agora();
+      const produtos = db.produtos.filter((p) => p.ativo !== false);
+      const mensais = [];
+      for (let i = 5; i >= 0; i--) {
+        const d = new Date(referencia.getFullYear(), referencia.getMonth() - i, 1);
+        const mes = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+        const doMes = db.movimentacoes.filter((m) => m.data.startsWith(mes));
+        const soma = (tipo) => doMes.filter((m) => m.tipo === tipo).reduce((s, m) => s + m.quantidade, 0);
+        mensais.push({ mes, entradas: soma("ENTRADA"), saidas: soma("SAIDA"), saldo: soma("ENTRADA") - soma("SAIDA") });
+      }
+      return copia({
+        indicadores: indicadores(produtos, db.movimentacoes, referencia),
+        movimentacoesMensais: mensais,
+        valorPorCategoria: valorPorCategoria(produtos, db.categorias),
+        estoqueBaixo: produtosParaRepor(produtos).map((p) => ({ ...p, sugestaoCompra: sugestaoCompra(p) })),
+        ultimasMovimentacoes: ordenarRecentes(db.movimentacoes).slice(0, 6),
+      });
     },
   },
 
